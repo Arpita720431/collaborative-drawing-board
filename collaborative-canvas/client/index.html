@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Collaborative Drawing Board</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="container">
+    <!-- Canvas Area -->
+    <div id="canvas-container">
+      <canvas id="canvas"></canvas>
+    </div>
+
+    <!-- Right Sidebar Toolbar -->
+    <div id="toolbar">
+      <button id="penBtn">✏️<span>Pen</span></button>
+
+      <!-- Pen size slider -->
+      <div class="tool-group">
+        <label for="penSizeSlider">🖌 Pen Size</label>
+        <input type="range" id="penSizeSlider" min="1" max="50" value="3">
+        <span id="penSizeValue">3</span>
+      </div>
+
+      <button id="colorBtn">🪣<span>Color</span></button>
+      <button id="eraserBtn">🧹<span>Eraser</span></button>
+      <button id="clearBtn">✚<span>New</span></button>
+
+      <div class="bottom-buttons">
+        <button id="undoBtn">↩️<span>Undo</span></button>
+        <button id="redoBtn">↪️<span>Redo</span></button>
+      </div>
+
+      <!-- Online Users -->
+      <div id="usersList">
+        <h4>Online</h4>
+        <ul id="usersUl"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden color picker -->
+  <input type="color" id="colorPicker" style="display:none">
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="canvas.js"></script>
+  <script src="websocket.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
